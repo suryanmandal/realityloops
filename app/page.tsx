@@ -2,7 +2,7 @@
 
 import React, { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowUp, Menu, Pause, Play, Volume2, VolumeX, X } from "lucide-react";
+import { ArrowUp, Menu, Pause, Play, Plus, Volume2, VolumeX, X } from "lucide-react";
 import VtoShowcaseCanvas from "@/components/VtoShowcaseCanvas";
 
 interface NavItem {
@@ -477,6 +477,138 @@ interface FooterLinkItem {
   nativeAnchor?: boolean;
 }
 
+interface FaqItem {
+  tag: string;
+  question: string;
+  answer: string;
+}
+
+const FAQ_ITEMS: FaqItem[] = [
+  {
+    tag: "Platform",
+    question: "What is Reality Loops and who is it built for?",
+    answer:
+      "Reality Loops is a browser-native spatial commerce and Virtual Try-On platform built for fashion houses, eyewear and jewellery labels, furniture ateliers, and hospitality brands—enabling interactive 3D and AR experiences without requiring customers to download an app.",
+  },
+  {
+    tag: "Virtual Try-On",
+    question: "How does browser-based Fashion, Eyewear & Jewellery VTO work?",
+    answer:
+      "Our real-time camera tracking maps apparel, eyewear frame, wrist, and jewellery landmarks directly in mobile and desktop browsers. Customers preview scale, fit, and lighting reflections live using GLB and USDZ assets.",
+  },
+  {
+    tag: "AI 3D Forge",
+    question: "How does image-to-3D generation work in AI 3D Forge?",
+    answer:
+      "Upload standard product photography into AI 3D Forge to generate optimized 3D meshes and PBR surface materials exported in GLB and USDZ formats, ready for interactive web viewers and AR placement.",
+  },
+  {
+    tag: "Zero-App AR",
+    question: "Do customers need to install an iOS or Android app for AR?",
+    answer:
+      "No app download is required. Reality Loops runs directly in modern iOS Safari and Android Chrome via WebXR and Quick Look—shoppers tap once on a product page to launch camera try-on or room placement.",
+  },
+  {
+    tag: "Integration",
+    question: "I already run on Shopify, WooCommerce, or custom React. Do I need to migrate?",
+    answer:
+      "No migration is needed. You can embed Reality Loops 3D viewers and AR try-on triggers directly inside existing Shopify, WooCommerce, or custom storefront product pages.",
+  },
+  {
+    tag: "Furniture & Dining",
+    question: "How do Furniture AR and 3D Dining Menus work for physical businesses?",
+    answer:
+      "Furniture ateliers let buyers place true-to-scale pieces directly in their own rooms before purchase, while restaurants present interactive 3D dishes right at the table from a simple QR menu.",
+  },
+  {
+    tag: "Onboarding",
+    question: "How can we book a custom 3D showcase or join Partner Studio?",
+    answer:
+      "Email connect@realityloops.in, call +91 76025-48747, or sign in through Partner Studio to publish interactive 3D catalogs, AR try-on modules, and digital menus.",
+  },
+];
+
+/**
+ * Section 4 monochrome FAQ disclosure accordion positioned directly above the footer.
+ * Uses native <details>/<summary> for built-in keyboard navigation and Ctrl+F findability.
+ */
+function FaqSection() {
+  return (
+    <section
+      id="faq"
+      aria-labelledby="faq-heading"
+      className="bg-white border-t border-black/10 py-[64px] md:py-[96px] px-[24px] md:px-[48px] scroll-mt-[88px]"
+    >
+      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-[44px] lg:gap-[64px] items-start">
+        {/* Left column: sticky editorial header and dark contact CTA */}
+        <div className="lg:col-span-5 lg:sticky lg:top-[112px]">
+          <span className="block font-mono text-[10px] md:text-[11px] uppercase tracking-[0.22em] text-[#111317]/50 mb-[14px]">
+            04 / Frequently Asked
+          </span>
+          <h2
+            id="faq-heading"
+            className="font-sans text-[28px] sm:text-[34px] md:text-[40px] font-medium tracking-[-0.02em] leading-[1.1] text-[#111317] mb-[16px]"
+          >
+            Everything you want to know.
+          </h2>
+          <p className="font-sans text-[14px] md:text-[15px] text-[#111317]/60 leading-relaxed max-w-[380px] mb-[28px]">
+            Can&apos;t find your answer? We&apos;re happy to talk through your specific virtual
+            try-on or 3D commerce use case.
+          </p>
+
+          <div className="bg-[#0b0c0e] text-white p-[24px] md:p-[28px] max-w-[380px]">
+            <p className="font-sans text-[13px] md:text-[14px] leading-[1.6] text-white/75 mb-[20px]">
+              Have a specific 3D product pipeline in mind or want a custom live demo for your
+              brand?
+            </p>
+            <a
+              href="mailto:connect@realityloops.in?subject=Reality%20Loops%20FAQ%20Inquiry"
+              className="inline-flex items-center justify-center min-h-[42px] px-[22px] bg-white text-black font-sans text-[11px] font-medium uppercase tracking-[0.16em] hover:bg-white/90 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            >
+              Talk to Us
+            </a>
+          </div>
+        </div>
+
+        {/* Right column: native searchable disclosure list */}
+        <div className="lg:col-span-7 border-t border-black/10">
+          {FAQ_ITEMS.map((item, idx) => (
+            <details
+              key={item.question}
+              open={idx === 0}
+              className="editorial-faq-details group border-b border-black/10"
+            >
+              <summary className="flex items-start justify-between gap-[16px] py-[22px] md:py-[26px] cursor-pointer select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111317]">
+                <span className="flex flex-col items-start gap-[8px] pr-[8px]">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.18em] px-[8px] py-[3px] bg-[#111317]/[0.05] text-[#111317]/65">
+                    {item.tag}
+                  </span>
+                  <span className="font-sans text-[15px] sm:text-[16px] md:text-[17px] font-medium leading-[1.4] text-[#111317] group-hover:text-black/75 transition-colors">
+                    {item.question}
+                  </span>
+                </span>
+
+                <span
+                  aria-hidden="true"
+                  className="shrink-0 mt-[14px] w-[30px] h-[30px] rounded-full border border-black/15 text-[#111317] group-open:bg-[#111317] group-open:text-white group-open:border-[#111317] flex items-center justify-center transition-colors"
+                >
+                  <Plus className="w-[14px] h-[14px] transition-transform duration-200 group-open:rotate-45" />
+                </span>
+              </summary>
+
+              <div className="pb-[24px] pr-[36px] md:pr-[48px]">
+                <p className="font-sans text-[14px] md:text-[15px] leading-[1.7] text-[#111317]/65">
+                  {item.answer}
+                </p>
+              </div>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 interface FooterColumn {
   heading: string;
   links: FooterLinkItem[];
@@ -509,6 +641,7 @@ const FOOTER_COLUMNS: FooterColumn[] = [
       { label: "Offerings Grid", href: "#offerings", nativeAnchor: true },
       { label: "3D Jewellery Try-On", href: "#jewellery-showcase", nativeAnchor: true },
       { label: "Eyewear Virtual Try-On", href: "#eyewear-showcase", nativeAnchor: true },
+      { label: "FAQ", href: "#faq", nativeAnchor: true },
     ],
   },
   {
@@ -767,6 +900,7 @@ export default function HomePage() {
         <EditorialStatement />
         <OfferingsGrid />
         <VtoProductionShowcase />
+        <FaqSection />
       </main>
       <LuxuryFooter />
     </div>

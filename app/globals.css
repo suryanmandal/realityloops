@@ -354,3 +354,24 @@ button:hover .label__inner--clone {
   opacity: 1;
   transform: translateY(0);
 }
+
+/* ── EDITORIAL FAQ DISCLOSURE ACCORDION ── */
+.editorial-faq-details summary {
+  list-style: none;
+}
+.editorial-faq-details summary::-webkit-details-marker {
+  display: none;
+}
+.editorial-faq-details::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+.editorial-faq-details:not([open])::details-content {
+  block-size: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .editorial-faq-details::details-content {
+    transition: block-size 0.28s ease-in-out, content-visibility 0.28s allow-discrete;
+  }
+}

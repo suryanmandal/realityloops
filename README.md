@@ -1,36 +1,89 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Reality Loops
+
+Browser-native **Spatial Commerce**, **Real-Time Virtual Try-On (VTO)**, and **AI 3D Asset Generation** platform built with Next.js 16 (App Router, React 19, Turbopack), TypeScript, Tailwind CSS, and `@google/model-viewer`.
+
+For the full multi-service blueprint covering backend endpoints, storage, and GPU inference infrastructure, see [Architecture.md](./Architecture.md).
+
+---
+
+## Homepage Structure (`app/page.tsx`)
+
+- **Editorial Header (`LuxuryHeader`)**: Centered vectorized `REALITY LOOPS` wordmark (`/rl-wordmark.svg`) with horizontal navigation on desktop/tablet (`md+`), and centered interwoven emblem (`/rl-mark.svg`) with mobile drawer on smaller screens.
+- **Section 1 — Hero VTO Video Carousel (`VtoVideoHeroCarousel` & `EditorialStatement`)**: Sequential autoplaying showcase (`fashion_vto.mp4`, `eyewear_vto.mp4`, `wrist_vto.mp4`) with top-right play/pause and mute controls plus a desktop-only Reality Loops watermark badge locked via CSS container queries.
+- **Section 2 — Offerings Grid (`OfferingsGrid`)**: Four-column photography showcase linking to Virtual Try-On (`/tryon`), Furniture AR (`/furniture`), 3D Dining Menus (`/restaurant`), and AI 3D Forge (`/forge`).
+- **Section 3 — Live VTO Production Studio (`VtoProductionShowcase` & `VtoShowcaseCanvas`)**: Alternating 60:40 split showcase pairing full-frame try-on motion (`jewellery-tryon.mp4`) alongside interactive browser `<model-viewer>` previews (`prada_tortoiseshell.glb`).
+- **Section 4 — FAQ (`FaqSection`)**: Sticky split layout featuring a direct `connect@realityloops.in` contact block and native find-in-page-searchable `<details>`/`<summary>` FAQ items enhanced cleanly in `app/globals.css`.
+- **Global Footer (`LuxuryFooter`)**: Pure-black SaaS footer with inverted vector brand lockup, inline email opt-in form, four-column route directory, smooth `Top` scroll button, and oversized bottom watermark.
+
+---
+
+## Key Application Routes
+
+| Route | Purpose |
+| :--- | :--- |
+| `/` | Main editorial homepage (`HomePage`) |
+| `/tryon` (`/fashion` redirects) | Virtual Try-On suite (fashion, eyewear, wrist, accessories) |
+| `/furniture`, `/fur/[id]` | Spatial Furniture AR catalog and room placement viewer |
+| `/restaurant`, `/res/[id]` | Dining 3D showcase and interactive digital 3D menus |
+| `/forge`, `/forge/library` | AI 3D Forge image-to-3D studio and asset library |
+| `/details/[id]` | Standalone WebXR / GLB / USDZ 3D asset inspector |
+| `/services/login`, `/services/dashboard/*` | Partner & restaurant management portal |
+| `/testing` | Staging sandbox route |
+
+---
+
+## Tech Stack
+
+- **Framework**: Next.js `16.1.1` (App Router, Turbopack), React `19.2.0`, TypeScript `5`
+- **3D & WebXR**: `@google/model-viewer` `4.1.0` (GLB / USDZ / Scene Viewer / Quick Look)
+- **Styling & UI**: Tailwind CSS `3.4.18`, `lucide-react`, `@heroicons/react`, `react-icons`
+- **Motion & Visualizations**: `gsap` / `@gsap/react`, `swiper`, `recharts`
+- **AI / API Integration**: `@gradio/client`, graceful API fallback helper (`app/lib/api.ts`)
+
+---
 
 ## Getting Started
 
-First, run the development server:
+1. **Install dependencies**:
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+   ```bash
+   npm install
+   ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. **Configure environment (optional `.env`)**:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+   ```env
+   PORT=3000
+   NEXT_PUBLIC_API=https://api.realityloops.in
+   ```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+   If `NEXT_PUBLIC_API` is omitted or the local backend is offline, public fetchers in `app/lib/api.ts` fall back automatically to `https://api.realityloops.in`.
 
-## Learn More
+3. **Run local development server**:
 
-To learn more about Next.js, take a look at the following resources:
+   ```bash
+   npm run dev
+   ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+   `scripts/dev.js` reads `PORT` from `.env` (defaulting to `3000`) and starts Next.js bound to `127.0.0.1`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+4. **Typecheck, build, and run production server**:
 
-## Deploy on Vercel
+   ```bash
+   npx tsc --noEmit
+   npm run build
+   npm run start
+   ```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+5. **Lint**:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+   ```bash
+   npm run lint
+   ```
+
+---
+
+## Contact
+
+- **Email**: [connect@realityloops.in](mailto:connect@realityloops.in)
+- **Phone**: +91 76025-48747
