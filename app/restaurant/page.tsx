@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import PublicNavbar from "./../components/PublicNavbar";
 import Footer from "./../components/Footer";
+import { fetchApiJson } from "@/app/lib/api";
 import { ArrowRight, Sparkles } from "lucide-react";
 
 interface Restaurant {
@@ -24,28 +25,12 @@ export default function HomePage() {
   useEffect(() => {
     const fetchRestaurants = async () => {
       try {
-        const base = process.env.NEXT_PUBLIC_API || "https://api.realityloops.in";
-        let response;
-        try {
-          response = await fetch(
-            `${base}/api/v1/public/restaurants?limit=20`
-          );
-        } catch (netErr) {
-          if (base !== "https://api.realityloops.in") {
-            console.warn("Local backend offline. Falling back to production API.");
-            response = await fetch(
-              "https://api.realityloops.in/api/v1/public/restaurants?limit=20"
-            );
-          } else {
-            throw netErr;
-          }
-        }
-        const data = await response.json();
-        if (data.success) {
+        const data = await fetchApiJson<{ success: boolean; data: { restaurants: Restaurant[] } }>(
+          "/api/v1/public/restaurants?limit=20"
+        );
+        if (data?.success) {
           setRestaurants(data.data.restaurants);
         }
-      } catch (error) {
-        console.error("Error fetching restaurants:", error);
       } finally {
         setLoading(false);
       }

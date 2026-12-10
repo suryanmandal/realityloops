@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { BookOpen, Sparkles, Server, Calendar, MapPin, Eye, ArrowLeft, Loader2 } from "lucide-react";
 import PublicNavbar from "../../components/PublicNavbar";
 import Footer from "../../components/Footer";
+import { fetchApiJson } from "@/app/lib/api";
 
 interface ForgeModelItem {
   _id: string;
@@ -25,17 +26,16 @@ export default function RealityForgeLibrary() {
   useEffect(() => {
     const fetchFeed = async () => {
       try {
-        const response = await fetch(`${process.env.NEXT_PUBLIC_API}/api/v1/forge/feed`);
-        const result = await response.json();
-        
-        if (result.success) {
+        const result = await fetchApiJson<{ success: boolean; data: ForgeModelItem[]; message?: string }>(
+          "/api/v1/forge/feed"
+        );
+        if (!result) {
+          setError("Could not establish connection to the backend service");
+        } else if (result.success) {
           setFeedItems(result.data);
         } else {
           setError(result.message || "Failed to load public feed");
         }
-      } catch (err: any) {
-        console.error("Error fetching library feed:", err);
-        setError("Could not establish connection to the backend service");
       } finally {
         setLoading(false);
       }

@@ -3,6 +3,9 @@
 import { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { Search, ChevronDown, X, Menu } from "lucide-react";
+import BrandLogo from "@/components/BrandLogo";
+import TopContactBar from "@/components/TopContactBar";
+import { fetchApiJson } from "@/app/lib/api";
 
 interface Restaurant {
     _id: string;
@@ -47,29 +50,11 @@ export default function PublicNavbar() {
     // Fetch restaurants for explore
     useEffect(() => {
         const fetchRestaurants = async () => {
-            try {
-                const base = process.env.NEXT_PUBLIC_API || "https://api.realityloops.in";
-                let response;
-                try {
-                    response = await fetch(
-                        `${base}/api/v1/public/restaurants?limit=20`
-                    );
-                } catch (netErr) {
-                    if (base !== "https://api.realityloops.in") {
-                        console.warn("Local backend offline. Falling back to production API.");
-                        response = await fetch(
-                            "https://api.realityloops.in/api/v1/public/restaurants?limit=20"
-                        );
-                    } else {
-                        throw netErr;
-                    }
-                }
-                const data = await response.json();
-                if (data.success) {
-                    setRestaurants(data.data.restaurants);
-                }
-            } catch (error) {
-                console.error("Error fetching restaurants:", error);
+            const data = await fetchApiJson<{ success: boolean; data: { restaurants: Restaurant[] } }>(
+                "/api/v1/public/restaurants?limit=20"
+            );
+            if (data?.success) {
+                setRestaurants(data.data.restaurants);
             }
         };
         fetchRestaurants();
@@ -82,29 +67,14 @@ export default function PublicNavbar() {
                 setIsSearching(true);
                 setShowSearchResults(true);
                 try {
-                    const base = process.env.NEXT_PUBLIC_API || "https://api.realityloops.in";
-                    let response;
-                    try {
-                        response = await fetch(
-                            `${base}/api/v1/public/restaurants?search=${encodeURIComponent(searchQuery)}&limit=10`
-                        );
-                    } catch (netErr) {
-                        if (base !== "https://api.realityloops.in") {
-                            console.warn("Local backend offline. Falling back to production API.");
-                            response = await fetch(
-                                `https://api.realityloops.in/api/v1/public/restaurants?search=${encodeURIComponent(searchQuery)}&limit=10`
-                            );
-                        } else {
-                            throw netErr;
-                        }
-                    }
-                    const data = await response.json();
-                    if (data.success) {
+                    const data = await fetchApiJson<{ success: boolean; data: { restaurants: Restaurant[] } }>(
+                        `/api/v1/public/restaurants?search=${encodeURIComponent(searchQuery)}&limit=10`
+                    );
+                    if (data?.success) {
                         setSearchResults(data.data.restaurants);
+                    } else {
+                        setSearchResults([]);
                     }
-                } catch (error) {
-                    console.error("Error searching restaurants:", error);
-                    setSearchResults([]);
                 } finally {
                     setIsSearching(false);
                 }
@@ -164,7 +134,9 @@ export default function PublicNavbar() {
     };
 
     return (
-        <nav className="w-full bg-white border-b border-gray-200 px-4 py-3.5 relative z-50">
+        <div className="w-full">
+            <TopContactBar contained />
+            <nav className="w-full bg-white border-b border-gray-200 px-4 py-3.5 relative z-50">
             <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
                 {/* Logo */}
                 <div
@@ -172,14 +144,9 @@ export default function PublicNavbar() {
                         router.push("/");
                         setIsMobileMenuOpen(false);
                     }}
-                    className="flex items-center gap-2 cursor-pointer flex-shrink-0"
+                    className="flex items-center cursor-pointer flex-shrink-0"
                 >
-                    <div className="bg-gradient-to-br from-indigo-600 to-purple-600 text-white font-bold text-xl w-10 h-10 rounded-xl flex items-center justify-center shadow-md">
-                        RL
-                    </div>
-                    <span className="text-xl font-bold text-gray-900">
-                        Reality<span className="text-indigo-600">Loops</span>
-                    </span>
+                    <BrandLogo size="sm" surface="light" />
                 </div>
 
                 {/* Desktop Search (Hidden on Mobile) */}
@@ -490,6 +457,7 @@ export default function PublicNavbar() {
                     </div>
                 </div>
             )}
-        </nav>
+            </nav>
+        </div>
     );
 }

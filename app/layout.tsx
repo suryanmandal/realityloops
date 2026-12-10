@@ -4,8 +4,11 @@ import ClientProviders from "@/context/client-providers";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "AR/VR Marketplace",
-  description: "Reality Loop – immersive creator marketplace",
+  title: {
+    default: "Reality Loops",
+    template: "%s | Reality Loops",
+  },
+  description: "Reality Loops — Spatial Commerce, Virtual Try-On & Generative 3D",
 };
 
 export default function RootLayout({
@@ -15,7 +18,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className="bg-[#e6e7e9] text-gray-900">
+      <body className="bg-black font-sans antialiased">
         <ClientProviders>{children}</ClientProviders>
       </body>
     </html>

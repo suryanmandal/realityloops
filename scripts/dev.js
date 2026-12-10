@@ -18,7 +18,7 @@ if (fs.existsSync(envPath)) {
 console.log(`Starting Next.js on port ${port}...`);
 
 // Start Next.js with the port
-const child = spawn('npx', ['next', 'dev', '-p', port], {
+const child = spawn('npx', ['next', 'dev', '-H', '127.0.0.1', '-p', port], {
     stdio: 'inherit',
     shell: true
 });

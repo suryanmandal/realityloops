@@ -6,6 +6,7 @@ import PublicNavbar from "@/app/components/PublicNavbar";
 import Footer from "@/app/components/Footer";
 import dynamic from "next/dynamic";
 import { ArrowLeft, Clock, DollarSign, Package, ChevronLeft, ChevronRight } from "lucide-react";
+import { fetchApiJson } from "@/app/lib/api";
 
 const Model3DViewer = dynamic(() => import("@/components/Model3DViewer"), {
     ssr: false,
@@ -53,18 +54,15 @@ export default function PublicProductPage() {
             try {
                 // Since there's no single product public endpoint, fetch from restaurant products
                 // We'll need to find the product in the list
-                const response = await fetch(
-                    `${process.env.NEXT_PUBLIC_API}/api/v1/public/products?limit=100`
+                const data = await fetchApiJson<{ success: boolean; data: { products: Product[] } }>(
+                    "/api/v1/public/products?limit=100"
                 );
-                const data = await response.json();
-                if (data.success) {
+                if (data?.success) {
                     const foundProduct = data.data.products.find(
                         (p: Product) => p._id === id
                     );
-                    setProduct(foundProduct);
+                    setProduct(foundProduct || null);
                 }
-            } catch (error) {
-                console.error("Error fetching product:", error);
             } finally {
                 setLoading(false);
             }

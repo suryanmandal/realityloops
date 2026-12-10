@@ -5,6 +5,7 @@ import PublicNavbar from "@/app/components/PublicNavbar";
 import Footer from "@/app/components/Footer";
 import { Search, Filter, X, ChevronDown, ShoppingCart, Plus, Minus, Check, ShoppingBag, ArrowRight } from "lucide-react";
 import { useRouter, useParams } from "next/navigation";
+import { fetchApiJson } from "@/app/lib/api";
 import ModelViewer from "@/components/Model3DViewer";
 
 interface Category {
@@ -101,27 +102,23 @@ export default function RestaurantPage() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const resResponse = await fetch(
-          `${process.env.NEXT_PUBLIC_API}/api/v1/public/restaurants`
+        const resData = await fetchApiJson<{ success: boolean; data: { restaurants: Restaurant[] } }>(
+          "/api/v1/public/restaurants"
         );
-        const resData = await resResponse.json();
-        if (resData.success) {
+        if (resData?.success) {
           const found = resData.data.restaurants.find(
             (r: Restaurant) => r._id === id
           );
-          setRestaurant(found);
+          setRestaurant(found || null);
         }
 
-        const prodResponse = await fetch(
-          `${process.env.NEXT_PUBLIC_API}/api/v1/public/products?restaurantId=${id}`
+        const prodData = await fetchApiJson<{ success: boolean; data: { products: Product[] } }>(
+          `/api/v1/public/products?restaurantId=${id}`
         );
-        const prodData = await prodResponse.json();
-        if (prodData.success) {
+        if (prodData?.success) {
           setProducts(prodData.data.products);
           setFilteredProducts(prodData.data.products);
         }
-      } catch (err) {
-        console.error(err);
       } finally {
         setLoading(false);
       }

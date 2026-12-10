@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import PublicNavbar from "./../components/PublicNavbar";
 import Footer from "./../components/Footer";
+import { fetchApiJson } from "@/app/lib/api";
 import { ArrowRight, Sparkles, Sofa, Armchair, LayoutGrid } from "lucide-react";
 
 interface Store {
@@ -24,15 +25,12 @@ export default function FurnitureShowroomPage() {
   useEffect(() => {
     const fetchStores = async () => {
       try {
-        const response = await fetch(
-          `${process.env.NEXT_PUBLIC_API}/api/v1/public/furniture/stores?limit=20`
+        const data = await fetchApiJson<{ success: boolean; data: { stores: Store[] } }>(
+          "/api/v1/public/furniture/stores?limit=20"
         );
-        const data = await response.json();
-        if (data.success) {
+        if (data?.success) {
           setStores(data.data.stores);
         }
-      } catch (error) {
-        console.error("Error fetching furniture stores:", error);
       } finally {
         setLoading(false);
       }

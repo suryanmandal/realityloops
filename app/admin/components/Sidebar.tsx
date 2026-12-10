@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { LayoutDashboard, LogOut } from 'lucide-react';
+import BrandLogo from '@/components/BrandLogo';
 
 interface SidebarProps {
   user: {
@@ -21,14 +22,9 @@ export default function Sidebar({ user, onLogout }: SidebarProps) {
     <div className="w-64 bg-[#0f172a] text-gray-100 flex flex-col justify-between border-r border-[#1e293b] select-none h-screen sticky top-0 shrink-0">
       <div>
         {/* Title / Logo Header */}
-        <div className="p-6 border-b border-[#1e293b] flex items-center space-x-3 bg-[#1e293b]/20">
-          <div className="w-8 h-8 rounded-lg bg-emerald-500 flex items-center justify-center text-white font-bold text-lg shadow-lg shadow-emerald-500/20">
-            RL
-          </div>
-          <div>
-            <h2 className="text-base font-black tracking-wider text-white uppercase">RealityLoops</h2>
-            <p className="text-[10px] text-emerald-400 font-bold uppercase tracking-widest leading-none mt-0.5">Control Panel</p>
-          </div>
+        <div className="p-6 border-b border-[#1e293b] flex flex-col items-start bg-[#1e293b]/20">
+          <BrandLogo size="sm" />
+          <p className="text-[10px] text-emerald-400 font-bold uppercase tracking-widest leading-none mt-2.5">Control Panel</p>
         </div>
         
         {/* Navigation Section */}

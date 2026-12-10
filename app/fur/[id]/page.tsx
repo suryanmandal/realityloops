@@ -6,6 +6,7 @@ import Footer from "@/app/components/Footer";
 import { Search, Filter, X, ChevronDown, ArrowRight, Sofa } from "lucide-react";
 import { useRouter, useParams } from "next/navigation";
 import ModelViewer from "@/components/Model3DViewer";
+import { fetchApiJson } from "@/app/lib/api";
 
 interface Category {
   _id: string;
@@ -84,27 +85,23 @@ export default function FurnitureStoreDetailPage() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const storeResponse = await fetch(
-          `${process.env.NEXT_PUBLIC_API}/api/v1/public/furniture/stores`
+        const storeData = await fetchApiJson<{ success: boolean; data: { stores: Store[] } }>(
+          "/api/v1/public/furniture/stores"
         );
-        const storeData = await storeResponse.json();
-        if (storeData.success) {
+        if (storeData?.success) {
           const found = storeData.data.stores.find(
             (s: Store) => s._id === id
           );
-          setStore(found);
+          setStore(found || null);
         }
 
-        const prodResponse = await fetch(
-          `${process.env.NEXT_PUBLIC_API}/api/v1/public/furniture/products?storeId=${id}`
+        const prodData = await fetchApiJson<{ success: boolean; data: { products: Product[] } }>(
+          `/api/v1/public/furniture/products?storeId=${id}`
         );
-        const prodData = await prodResponse.json();
-        if (prodData.success) {
+        if (prodData?.success) {
           setProducts(prodData.data.products);
           setFilteredProducts(prodData.data.products);
         }
-      } catch (err) {
-        console.error("Error fetching furniture store details:", err);
       } finally {
         setLoading(false);
       }

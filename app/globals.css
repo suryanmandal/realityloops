@@ -1,21 +1,262 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Mono:wght@300;400;500&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
 
-html, body, #__next { height: 100%; }
-body { background-color: #e6e7e9; }
-
-
-/* small helper to constrain content width like screenshot */
-.container-centered { max-width: 1200px; margin: 0 auto; }
-.swiper-pagination-bullet {
-  background: white !important;
-  opacity: 0.6;
+:root {
+  --ape-navy: #05070a;
+  --ape-dark: #0b0c10;
+  --ape-grey: #12161f;
+  --ape-blue: #0054FA;
+  --white: #ffffff;
 }
-.swiper-pagination-bullet-active {
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif !important;
+  background-color: var(--ape-navy) !important;
+  color: var(--white) !important;
+  overflow-x: hidden !important;
+}
+
+/* ── FONT UTILITIES ── */
+.font-manuka {
+  font-family: 'Bebas Neue', 'Impact', sans-serif;
+  font-weight: 400;
+}
+.font-mono {
+  font-family: 'DM Mono', monospace;
+}
+
+/* ── HEADER ── */
+.Header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 99;
+  transition: all 0.3s;
+}
+.header_background {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(5,7,10,0.8) 0%, transparent 100%);
+  pointer-events: none;
+}
+.header-border {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: white;
+  opacity: 0.2;
+}
+
+/* ── CONTAINER PADDING ── */
+.px-container {
+  padding-left: 24px;
+  padding-right: 24px;
+}
+@media (min-width: 768px) {
+  .px-container {
+    padding-left: 48px;
+    padding-right: 48px;
+  }
+}
+
+/* ── CUSTOM SIZES ── */
+.size-full { width: 100%; height: 100%; }
+.size-48 { width: 48px; height: 48px; }
+.rounded-8 { border-radius: 8px; }
+.rounded-16 { border-radius: 16px; }
+.rounded-2 { border-radius: 2px; }
+
+/* ── TEXT SIZES (overrides) ── */
+.text-120 { font-size: clamp(4rem, 10vw, 8.5rem); }
+.text-56 { font-size: clamp(2.5rem, 5vw, 4.5rem); }
+.text-64 { font-size: clamp(2.5rem, 6vw, 4.5rem); }
+.text-48 { font-size: 3rem; }
+.text-32 { font-size: 2rem; }
+.text-26 { font-size: 1.625rem; }
+.text-20 { font-size: 1.25rem; }
+.text-16 { font-size: 1rem; }
+.text-14 { font-size: 0.875rem; }
+.text-12 { font-size: 0.75rem; }
+.text-10 { font-size: 0.625rem; }
+
+/* ── PILL BADGE ── */
+.UIPill {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 6px 14px;
+  border-radius: 100px;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--white);
+}
+
+/* ── BUTTONS ── */
+.UIBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 28px;
+  background: rgba(0, 0, 0, 0.1);
+  color: #ffffff;
+  border-radius: 9999px;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 1px solid rgba(255,255,255,0.15);
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  position: relative;
+  overflow: hidden;
+}
+.UIBtn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  padding: 1px;
+  background: linear-gradient(45deg, #A281FF 10%, #EB8280 33%, #EBBF9A 66%, #89D0FF 90%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.UIBtn:hover::before {
   opacity: 1;
 }
+.UIBtn:hover {
+  background: rgba(0, 84, 250, 0.15);
+  border-color: transparent;
+  box-shadow: 0 0 30px rgba(0,84,250,0.3);
+  transform: translateY(-2px);
+}
+
+/* ── ICON BUTTONS ── */
+.UIBtnIcon {
+  width: 48px;
+  height: 48px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 50%;
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s;
+}
+.UIBtnIcon:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255,255,255,0.3);
+  box-shadow: 0 0 20px rgba(255,255,255,0.1);
+}
+
+/* ── LINK STYLE ── */
+.UILink {
+  text-decoration: none;
+  color: var(--white);
+  opacity: 0.7;
+  transition: opacity 0.2s;
+}
+.UILink:hover { opacity: 1; }
+
+/* ── HOVER TEXT SWAP ── */
+.label {
+  display: inline-block;
+  position: relative;
+  overflow: hidden;
+  height: 1.2em;
+  cursor: pointer;
+  vertical-align: bottom;
+}
+.label__inner {
+  display: block;
+  transition: transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.label__inner--clone {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--ape-blue) !important;
+}
+.label__inner--clone.white-clone {
+  color: #ffffff !important;
+}
+a:hover .label__inner--main,
+button:hover .label__inner--main {
+  transform: translateY(-100%);
+}
+a:hover .label__inner--clone,
+button:hover .label__inner--clone {
+  transform: translateY(-100%);
+}
+
+/* ── CAROUSEL ── */
+.SimpleSlider {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.SimpleSlider::-webkit-scrollbar {
+  display: none;
+}
+
+/* ── TEXT MARQUEE ── */
+.marquee-container {
+  display: flex;
+  overflow: hidden;
+  white-space: nowrap;
+  width: 100%;
+}
+.marquee-left {
+  display: inline-flex;
+  animation: marqueeL 35s linear infinite;
+}
+.marquee-right {
+  display: inline-flex;
+  animation: marqueeR 35s linear infinite;
+}
+@keyframes marqueeL {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+@keyframes marqueeR {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
+/* ── SLIDE-UP ENTRANCE ── */
+@keyframes slideUp {
+  from { transform: translateY(100%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.anim-slide-up {
+  animation: slideUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.anim-delay-1 { animation-delay: 80ms; }
+.anim-delay-2 { animation-delay: 160ms; }
+.anim-delay-3 { animation-delay: 240ms; }
+
+/* ── FADE IN ── */
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(-4px); }
   to { opacity: 1; transform: translateY(0); }
@@ -24,6 +265,92 @@ body { background-color: #e6e7e9; }
   animation: fadeIn 0.25s ease-out;
 }
 
+/* ── MOBILE MENU LINK ── */
+.mobile-menu-link {
+  font-family: 'Bebas Neue', 'Impact', sans-serif;
+  text-decoration: none;
+  display: block;
+}
+
+/* ── HERO SECTION ── */
+.SectionHomepageHero {
+  min-height: 100vh;
+  position: relative;
+}
+
+/* ── FOOTER ── */
+.footer-link {
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.footer-link:hover {
+  color: #fff !important;
+}
+
+/* ── CANVAS BG ── */
+.grid-bg-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ── 3D WHEEL CANVAS ── */
+.wheel-canvas {
+  pointer-events: none;
+  touch-action: none;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+
+/* ── RESPONSIVE HERO ── */
+@media (max-width: 767px) {
+  .SectionHomepageHero {
+    padding-top: 120px;
+    padding-bottom: 40px;
+  }
+}
+
+/* ── SWIPER BULLETS (unused but keep for compat) ── */
+.swiper-pagination-bullet {
+  background: white !important;
+  opacity: 0.6;
+}
+.swiper-pagination-bullet-active {
+  opacity: 1;
+}
+
 .input {
   @apply w-full px-3 py-2 border border-gray-300 rounded-xl outline-none focus:ring-2 focus:ring-gray-600;
+}
+
+/* ── LOADING SCREEN ── */
+.loading-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: var(--ape-navy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.6s ease-out;
+}
+.loading-overlay.loaded {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ── SCROLL-TRIGGERED FADE ── */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal-on-scroll.revealed {
+  opacity: 1;
+  transform: translateY(0);
 }
