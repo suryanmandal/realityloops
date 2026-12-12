@@ -14,6 +14,8 @@ interface VtoShowcaseCanvasProps {
   buttonLabel: string;
   /** Target route when user clicks the Try On CTA */
   href: string;
+  /** Optional in-place action for an inline experience such as live camera try-on. */
+  onActivate?: () => void;
   /** Optional height/sizing override classes */
   className?: string;
 }
@@ -28,6 +30,7 @@ export default function VtoShowcaseCanvas({
   modelSrc,
   buttonLabel,
   href,
+  onActivate,
   className = "aspect-[3/4]",
 }: VtoShowcaseCanvasProps) {
   const [viewerReady, setViewerReady] = useState(false);
@@ -98,12 +101,22 @@ export default function VtoShowcaseCanvas({
           Drag to inspect 3D
         </span>
 
-        <Link
-          href={href}
-          className="pointer-events-auto inline-flex items-center justify-center bg-white text-[#111317] hover:bg-white/90 font-sans text-[11px] font-medium uppercase tracking-[0.16em] px-[24px] py-[12px] transition-colors whitespace-nowrap"
-        >
-          {buttonLabel}
-        </Link>
+        {onActivate ? (
+          <button
+            type="button"
+            onClick={onActivate}
+            className="pointer-events-auto inline-flex items-center justify-center bg-white text-[#111317] hover:bg-white/90 font-sans text-[11px] font-medium uppercase tracking-[0.16em] px-[24px] py-[12px] transition-colors whitespace-nowrap"
+          >
+            {buttonLabel}
+          </button>
+        ) : (
+          <Link
+            href={href}
+            className="pointer-events-auto inline-flex items-center justify-center bg-white text-[#111317] hover:bg-white/90 font-sans text-[11px] font-medium uppercase tracking-[0.16em] px-[24px] py-[12px] transition-colors whitespace-nowrap"
+          >
+            {buttonLabel}
+          </Link>
+        )}
       </div>
     </div>
   );

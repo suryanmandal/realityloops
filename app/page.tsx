@@ -4,6 +4,7 @@ import React, { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowUp, Menu, Pause, Play, Plus, Volume2, VolumeX, X } from "lucide-react";
 import VtoShowcaseCanvas from "@/components/VtoShowcaseCanvas";
+import EyewearTryOn from "./tryon/EyewearTryOn";
 
 interface NavItem {
   label: string;
@@ -113,7 +114,7 @@ const VTO_PRODUCTION_SHOWCASE: VtoProductionItem[] = [
   {
     eyebrow: "02 / Live Try-On",
     title: "Eyewear Virtual Try-On",
-    videoSrc: "/jewellery-tryon.mp4",
+    videoSrc: "/eyewear-vto.mp4",
     modelSrc: "/prada_tortoiseshell.glb",
     buttonLabel: "Eyewear Try On",
     href: "/tryon",
@@ -406,7 +407,7 @@ function OfferingsGrid() {
  * - Row 1: 3D canvas left + full-frame VTO video right (3D Jewellery Try-On)
  * - Row 2: Full-frame VTO video left + 3D canvas right (Eyewear Virtual Try-On)
  */
-function VtoProductionShowcase() {
+function VtoProductionShowcase({ onOpenEyewear }: { onOpenEyewear: () => void }) {
   return (
     <section
       id="vto-showcase"
@@ -450,6 +451,7 @@ function VtoProductionShowcase() {
                 modelSrc={item.modelSrc}
                 buttonLabel={item.buttonLabel}
                 href={item.href}
+                onActivate={idx === 1 ? onOpenEyewear : undefined}
                 className="h-[460px] sm:h-[520px] md:h-[560px]"
               />
             </div>
@@ -892,6 +894,36 @@ function LuxuryFooter() {
 }
 
 export default function HomePage() {
+  const [eyewearOpen, setEyewearOpen] = useState(false);
+  const [eyewearStream, setEyewearStream] = useState<MediaStream | null>(null);
+  const [cameraMessage, setCameraMessage] = useState("");
+
+  const openEyewearTryOn = () => {
+    setCameraMessage("");
+    if (!navigator.mediaDevices?.getUserMedia) {
+      setCameraMessage("Camera access requires a supported browser and a secure HTTPS connection.");
+      return;
+    }
+    // Request permission synchronously from the button gesture, before loading the AR module.
+    void navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: "user" } } })
+      .then((stream) => {
+        setEyewearStream(stream);
+        setEyewearOpen(true);
+      })
+      .catch((error: unknown) => {
+        const name = error instanceof DOMException ? error.name : "";
+        setCameraMessage(name === "NotAllowedError"
+          ? "Camera access was blocked. Allow camera access in your browser and tap Eyewear Try On again."
+          : "Could not open the camera. Check that a camera is available, then try again.");
+      });
+  };
+
+  const closeEyewearTryOn = () => {
+    eyewearStream?.getTracks().forEach((track) => track.stop());
+    setEyewearStream(null);
+    setEyewearOpen(false);
+  };
+
   return (
     <div className="min-h-screen bg-white text-[#111317] font-sans antialiased">
       <LuxuryHeader />
@@ -899,10 +931,25 @@ export default function HomePage() {
         <VtoVideoHeroCarousel />
         <EditorialStatement />
         <OfferingsGrid />
-        <VtoProductionShowcase />
+        <VtoProductionShowcase onOpenEyewear={openEyewearTryOn} />
         <FaqSection />
       </main>
       <LuxuryFooter />
+      {cameraMessage && (
+        <div role="alert" className="fixed bottom-5 left-1/2 z-[90] w-[min(92vw,520px)] -translate-x-1/2 border border-black/10 bg-white px-5 py-4 text-sm text-[#111317] shadow-xl">
+          <div className="flex items-start justify-between gap-4">
+            <p>{cameraMessage}</p>
+            <button type="button" onClick={() => setCameraMessage("")} aria-label="Dismiss camera message" className="text-black/50 hover:text-black">×</button>
+          </div>
+        </div>
+      )}
+      {eyewearOpen && eyewearStream && (
+        <EyewearTryOn
+          autoStart
+          initialStream={eyewearStream}
+          onClose={closeEyewearTryOn}
+        />
+      )}
     </div>
   );
 }
