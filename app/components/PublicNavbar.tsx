@@ -224,11 +224,21 @@ export default function PublicNavbar() {
                 <div className="hidden md:flex items-center gap-4">
                     {/* RealityForge */}
                     <button
+                        type="button"
                         onClick={() => router.push("/forge")}
                         className="flex items-center gap-1.5 px-3 py-2 text-slate-700 hover:text-emerald-600 font-semibold transition-colors text-sm cursor-pointer"
                     >
                         <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                         RealityForge 3D
+                    </button>
+
+                    {/* About Us */}
+                    <button
+                        type="button"
+                        onClick={() => router.push("/about")}
+                        className="px-3 py-2 text-gray-700 hover:text-indigo-600 font-medium transition-colors text-sm cursor-pointer whitespace-nowrap"
+                    >
+                        About Us
                     </button>
 
                     {/* Explore Dropdown */}
@@ -381,6 +391,7 @@ export default function PublicNavbar() {
                     <div className="flex flex-col gap-1.5">
                         {/* RealityForge */}
                         <button
+                            type="button"
                             onClick={() => {
                                 router.push("/forge");
                                 setIsMobileMenuOpen(false);
@@ -389,6 +400,18 @@ export default function PublicNavbar() {
                         >
                             <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
                             RealityForge 3D
+                        </button>
+
+                        {/* About Us */}
+                        <button
+                            type="button"
+                            onClick={() => {
+                                router.push("/about");
+                                setIsMobileMenuOpen(false);
+                            }}
+                            className="w-full p-2.5 text-gray-700 hover:bg-gray-50 rounded-lg font-medium text-sm text-left transition"
+                        >
+                            About Us
                         </button>
 
                         {/* Explore List */}

@@ -4,6 +4,7 @@ import ClientProviders from "@/context/client-providers";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.realityloops.in"),
   title: {
     default: "Reality Loops",
     template: "%s | Reality Loops",

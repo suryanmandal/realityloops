@@ -116,11 +116,7 @@ export function AuthProvider({ children }: AuthProviderProps) {
 
   return (
     <AuthContext.Provider value={value}>
-      {loading ? (
-        <div className="min-h-screen flex items-center justify-center">Loading...</div>
-      ) : (
-        children
-      )}
+      {children}
     </AuthContext.Provider>
   );
 }

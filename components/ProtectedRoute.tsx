@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 
 interface ProtectedRouteProps {
@@ -10,24 +10,20 @@ interface ProtectedRouteProps {
 
 export default function ProtectedRoute({ children, allowedRoles = [] }: ProtectedRouteProps) {
   const router = useRouter();
+  const [authorized, setAuthorized] = useState(false);
 
   useEffect(() => {
-    // Check if user is authenticated by looking for token in localStorage
     const token = localStorage.getItem("restaurantToken") || localStorage.getItem("adminToken");
-    
+
     if (!token) {
-      // User is not authenticated, redirect to login
       router.push("/restaurant/auth/login");
       return;
     }
 
-    // If roles are specified, you could add role-based checks here
-    // For now, just checking if user has a valid token
+    setAuthorized(true);
   }, [router]);
 
-  // Show loading state while checking auth
-  const token = localStorage.getItem("restaurantToken") || localStorage.getItem("adminToken");
-  if (!token) {
+  if (!authorized) {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-lg">Redirecting to login...</div>
@@ -35,6 +31,5 @@ export default function ProtectedRoute({ children, allowedRoles = [] }: Protecte
     );
   }
 
-  // Render children if user is authenticated
   return <>{children}</>;
 }
